@@ -1,0 +1,10 @@
+fastapi[all]
+uvicorn
+jinja2
+python-multipart
+websockets
+pydantic
+aiofiles
+python-dotenv
+pymongo[srv]
+certifi

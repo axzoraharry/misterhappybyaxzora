@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Happy</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/landing.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Neural Network Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo-container">
+                <div class="loading-rings">
+                    <div class="ring"></div>
+                    <div class="ring"></div>
+                    <div class="ring"></div>
+                </div>
+                <div class="loading-logo">
+                    <i class="fas fa-robot"></i>
+                </div>
+            </div>
+            <div class="loading-text">
+                <h2>Initializing Mr. Happy</h2>
+                <div class="loading-status">
+                    <span class="status">Preparing AI Models...</span>
+                    <div class="loading-progress-container">
+                        <div class="loading-progress">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <div class="progress-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="ai-logo-container">
+                    <div class="orbital-ring"></div>
+                    <div class="orbital-ring"></div>
+                    <div class="orbital-ring"></div>
+                    <div class="ai-logo">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                </div>
+                <div class="hero-text">
+                    <h1 class="glowing-text">Mr. Happy</h1>
+                    <div class="typewriter-container">
+                        <p class="typewriter-text"></p>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <a href="/voice" class="action-btn voice-btn" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);">
+                        <i class="fas fa-microphone"></i>
+                        <span>Talk to Mr. Happy</span>
+                        <div class="btn-particles"></div>
+                    </a>
+                    <a href="/video" class="action-btn video-btn" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);">
+                        <i class="fas fa-video"></i>
+                        <span>Realtime Stream</span>
+                        <div class="btn-particles"></div>
+                    </a>
+                    {% if is_logged_in %}
+                    <a href="/profile" class="action-btn profile-btn">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                        <div class="btn-particles"></div>
+                    </a>
+                    <a href="/logout" class="action-btn logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                        <div class="btn-particles"></div>
+                    </a>
+                    {% else %}
+                    <a href="/login" class="action-btn login-btn">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Login</span>
+                        <div class="btn-particles"></div>
+                    </a>
+                    <a href="/signup" class="action-btn signup-btn">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Sign Up</span>
+                        <div class="btn-particles"></div>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section">
+                <h2 class="section-title">Key Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <i class="fas fa-brain"></i>
+                        <h3>Advanced AI</h3>
+                        <p>Powered by cutting-edge artificial intelligence</p>
+                    </div>
+                    <div class="feature-card" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <i class="fas fa-microphone-alt"></i>
+                        <h3>Voice Control</h3>
+                        <p>Natural voice interactions with multi-language support</p>
+                    </div>
+                    <div class="feature-card" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <i class="fas fa-video"></i>
+                        <h3>Real-time Video</h3>
+                        <p>High-quality video streaming with low latency</p>
+                    </div>
+                    <div class="feature-card" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Secure & Private</h3>
+                        <p>End-to-end encryption for your privacy</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Benefits Section -->
+            <div class="benefits-section">
+                <h2 class="section-title">Why Choose Mr. Happy AI?</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-card" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <div class="benefit-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>24/7 Availability</h3>
+                        <p>Always ready to assist you, any time of day or night</p>
+                    </div>
+                    <div class="benefit-card" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <div class="benefit-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Continuous Learning</h3>
+                        <p>Gets smarter with every interaction to serve you better</p>
+                    </div>
+                    <div class="benefit-card" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <div class="benefit-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Personalized Care</h3>
+                        <p>Adapts to your preferences and communication style</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Use Cases Section -->
+            <div class="use-cases-section">
+                <h2 class="section-title">Perfect For</h2>
+                <div class="use-cases-grid">
+                    <div class="use-case-card" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Students</h3>
+                        <ul class="use-case-list">
+                            <li>Homework assistance</li>
+                            <li>Research guidance</li>
+                            <li>Study planning</li>
+                        </ul>
+                    </div>
+                    <div class="use-case-card" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Professionals</h3>
+                        <ul class="use-case-list">
+                            <li>Task management</li>
+                            <li>Meeting scheduling</li>
+                            <li>Quick research</li>
+                        </ul>
+                    </div>
+                    <div class="use-case-card" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <i class="fas fa-home"></i>
+                        <h3>Home Users</h3>
+                        <ul class="use-case-list">
+                            <li>Entertainment</li>
+                            <li>Daily planning</li>
+                            <li>Smart assistance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Capabilities Section -->
+            <div class="capabilities-section">
+                <h2 class="section-title">AI Capabilities</h2>
+                <div class="capabilities-grid">
+                    <div class="capability-card" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <div class="capability-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Natural Conversations</h3>
+                        <p>Engage in fluid, context-aware dialogues with advanced language understanding</p>
+                    </div>
+                    <div class="capability-card" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <div class="capability-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Adaptive Learning</h3>
+                        <p>Continuously learns and adapts to your preferences and patterns</p>
+                    </div>
+                    <div class="capability-card" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <div class="capability-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3>Multilingual Support</h3>
+                        <p>Communicate seamlessly in multiple languages with real-time translation</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Stack Section -->
+            <div class="tech-section">
+                <h2 class="section-title">Powered by Advanced Technology</h2>
+                <div class="tech-grid">
+                    <div class="tech-item" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <div class="tech-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h3>Neural Processing</h3>
+                        <div class="tech-bar">
+                            <div class="tech-progress"></div>
+                        </div>
+                    </div>
+                    <div class="tech-item" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <div class="tech-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <h3>Deep Learning</h3>
+                        <div class="tech-bar">
+                            <div class="tech-progress"></div>
+                        </div>
+                    </div>
+                    <div class="tech-item" style="background: rgba(25, 25, 30, 0.5); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); border: 1px solid rgba(74, 134, 232, 0.2); border-radius: 15px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);">
+                        <div class="tech-icon">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <h3>Advanced Algorithms</h3>
+                        <div class="tech-bar">
+                            <div class="tech-progress"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand Footer -->
+            <div class="brand-footer">
+                <img src="{{ url_for('static', path='/images/AxzoraLogo.jpg') }}" alt="Axzora Logo" class="brand-logo">
+                <div class="brand-text">
+                    <p>Powered by</p>
+                    <h4>Axzora Technologies</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="{{ url_for('static', path='/js/landing.js') }}"></script>
+</body>
+</html> 

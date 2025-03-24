@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Mr. Happy</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/landing.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 1;
+            z-index: 1;
+        }
+        .container.show {
+            opacity: 1;
+        }
+        .main-content {
+            width: 100%;
+            max-width: 380px;
+            padding: 0 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        input, button, label {
+            font-size: 13px;
+        }
+        h1 {
+            font-size: 22px;
+            margin-bottom: 6px !important;
+        }
+        p {
+            font-size: 13px;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-label {
+            margin-bottom: 4px;
+        }
+        .form-input {
+            padding: 8px !important;
+        }
+        @media (max-width: 480px) {
+            input, button, label {
+                font-size: 12px !important;
+            }
+            h1 {
+                font-size: 20px !important;
+                margin-bottom: 4px !important;
+            }
+            p {
+                font-size: 12px !important;
+            }
+            .form-group {
+                margin-bottom: 10px !important;
+            }
+            .container {
+                align-items: center !important;
+                justify-content: center !important;
+                padding: 0 !important;
+            }
+            .main-content {
+                max-width: 90% !important;
+                margin: 0 auto !important;
+            }
+        }
+        .alert {
+            padding: 8px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        .alert-danger {
+            background: rgba(220, 53, 69, 0.2);
+            color: #ff6b6b;
+            border: 1px solid rgba(220, 53, 69, 0.3);
+        }
+        .alert-success {
+            background: rgba(40, 167, 69, 0.2);
+            color: #51cf66;
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+        .loading-status .status {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fade-in 0.5s ease-out 0.3s forwards;
+            transition: opacity 0.3s ease;
+        }
+        
+        @keyframes fade-in {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes progress {
+            0% {
+                width: 0%;
+            }
+            50% {
+                width: 70%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .loading-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Neural Network Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo-container">
+                <div class="loading-rings">
+                    <div class="ring"></div>
+                    <div class="ring"></div>
+                    <div class="ring"></div>
+                </div>
+                <div class="loading-logo">
+                    <i class="fas fa-robot"></i>
+                </div>
+            </div>
+            <div class="loading-text">
+                <h2>Login to Mr. Happy</h2>
+                <div class="loading-status">
+                    <span class="status">Preparing secure login...</span>
+                    <div class="loading-progress-container">
+                        <div class="loading-progress">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <div class="progress-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-content">
+            <div style="width: 100%; padding: 15px; background: rgba(20, 20, 30, 0.7); backdrop-filter: blur(10px); border-radius: 12px; border: 1px solid rgba(74, 134, 232, 0.3);">
+                <div style="margin-bottom: 12px;">
+                    <a href="/" style="color: #4a86e8; text-decoration: none; display: flex; align-items: center; gap: 5px; font-size: 13px;">
+                        <i class="fas fa-chevron-left"></i> Back to home
+                    </a>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <h1 style="color: #fff; font-size: 22px; margin-bottom: 6px;">Welcome back</h1>
+                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 13px;">Sign in to your Mr. Happy account</p>
+                </div>
+                
+                {% if error %}
+                <div class="alert alert-danger">
+                    {{ error }}
+                </div>
+                {% endif %}
+                
+                {% if success %}
+                <div class="alert alert-success">
+                    {{ success }}
+                </div>
+                {% endif %}
+                
+                <form id="loginForm" method="POST" action="/login">
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label class="form-label" style="display: block; color: #fff; margin-bottom: 4px; font-size: 13px;">Email</label>
+                        <input class="form-input" type="email" name="email" placeholder="you@example.com" style="width: 100%; padding: 8px; background: rgba(15, 15, 25, 0.6); color: #fff; border: 1px solid rgba(74, 134, 232, 0.3); border-radius: 6px; font-size: 13px;" required>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label class="form-label" style="display: block; color: #fff; margin-bottom: 4px; font-size: 13px;">Password</label>
+                        <input class="form-input" type="password" name="password" placeholder="••••••••" style="width: 100%; padding: 8px; background: rgba(15, 15, 25, 0.6); color: #fff; border: 1px solid rgba(74, 134, 232, 0.3); border-radius: 6px; font-size: 13px;" required>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <div style="display: flex; align-items: center;">
+                            <input type="checkbox" id="remember" name="remember" style="margin-right: 6px; accent-color: #4a86e8;">
+                            <label for="remember" style="color: #fff; font-size: 13px;">Remember me</label>
+                        </div>
+                        <a href="#" style="color: #4a86e8; text-decoration: none; font-size: 13px;">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" style="width: 100%; padding: 8px; background: #4a86e8; color: #fff; border: none; border-radius: 6px; font-size: 14px; cursor: pointer; font-weight: 500; margin-bottom: 12px;">Sign in</button>
+                    
+                    <div style="text-align: center; margin-bottom: 10px;">
+                        <p style="color: rgba(255, 255, 255, 0.7); font-size: 13px; margin-bottom: 0;">Don't forget to sign up! <a href="/signup" style="color: #4a86e8; text-decoration: none;">Sign up</a></p>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 10px;">
+                        <p style="color: rgba(255, 255, 255, 0.7); font-size: 13px; margin-bottom: 10px;">Or continue with</p>
+                        <div style="display: flex; gap: 8px; justify-content: center;">
+                            <button type="button" style="flex: 1; padding: 6px; display: flex; align-items: center; justify-content: center; gap: 5px; background: rgba(15, 15, 25, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; color: #fff; cursor: pointer; font-size: 13px;">
+                                <i class="fab fa-google" style="color: #4285F4;"></i> Google
+                            </button>
+                            <button type="button" style="flex: 1; padding: 6px; display: flex; align-items: center; justify-content: center; gap: 5px; background: rgba(15, 15, 25, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; color: #fff; cursor: pointer; font-size: 13px;">
+                                <i class="fab fa-facebook" style="color: #4267B2;"></i> Facebook
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize particles
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 100, density: { enable: true, value_area: 1000 } },
+                    color: { value: '#4a86e8' },
+                    shape: { type: 'circle' },
+                    opacity: { value: 0.6, random: false },
+                    size: { value: 3, random: true },
+                    line_linked: { enable: true, distance: 150, color: '#4a86e8', opacity: 0.4, width: 1 },
+                    move: { enable: true, speed: 2, direction: 'none', random: false, straight: false, out_mode: 'out' }
+                },
+                interactivity: {
+                    detect_on: 'canvas',
+                    events: { onhover: { enable: true, mode: 'grab' }, onclick: { enable: true, mode: 'push' } },
+                    modes: { grab: { distance: 140, line_linked: { opacity: 1 } }, push: { particles_nb: 4 } }
+                },
+                retina_detect: true
+            });
+            
+            // Initialize loading animation
+            const loadingScreen = document.querySelector('.loading-screen');
+            const container = document.querySelector('.container');
+            const loadingStatus = document.querySelector('.loading-status .status');
+            
+            // Make container visible but behind loading screen
+            container.style.opacity = '1';
+            
+            // Add CSS animation to progress bar
+            const progressBar = document.querySelector('.progress-bar');
+            progressBar.style.animation = 'progress 2.5s ease-out forwards';
+            
+            const loadingTexts = [
+                'Preparing secure login...',
+                'Establishing connection...',
+                'Verifying secure session...',
+                'Setting up authentication...',
+                'Almost ready...'
+            ];
+            let textIndex = 0;
+
+            // Update loading text
+            const updateLoadingText = () => {
+                if (textIndex < loadingTexts.length) {
+                    loadingStatus.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingStatus.textContent = loadingTexts[textIndex];
+                        loadingStatus.style.opacity = '1';
+                        textIndex++;
+                    }, 300);
+                }
+            };
+
+            // Start text updates
+            const textInterval = setInterval(updateLoadingText, 1000);
+            
+            // Finish loading after 1.2 seconds
+            setTimeout(() => {
+                clearInterval(textInterval);
+                loadingScreen.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }, 1200);
+        });
+    </script>
+</body>
+</html> 
